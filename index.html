@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>தமிழர்கள் ஒன்று சேருவோம் — KAMAL</title>
+<meta name="description" content="தமிழர்கள் ஒன்று சேருவோம் — உலகத் தமிழர் ஒருங்கிணைப்புத் தளம்.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050811;
+    --bg-2: #0a101f;
+    --surface: rgba(13, 20, 36, 0.86);
+    --border: rgba(224, 179, 84, 0.22);
+    --border-strong: rgba(224, 179, 84, 0.58);
+    --accent: #e0b354;
+    --accent-2: #f3d27a;
+    --text: #f4f5f7;
+    --muted: rgba(244, 245, 247, 0.68);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans Tamil', 'Oswald', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(224, 179, 84, 0.06), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(45, 85, 160, 0.12), transparent 45%),
+      linear-gradient(rgba(224, 179, 84, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(224, 179, 84, 0.025) 1px, transparent 1px);
+    background-size: auto, auto, 56px 56px, 56px 56px;
+  }
+
+  /* Preloader */
+  .preloader {
+    position: fixed; inset: 0; z-index: 999;
+    background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    transition: opacity .7s ease, visibility .7s ease;
+  }
+  .preloader.hide { opacity: 0; visibility: hidden; }
+  .preloader-text {
+    font-size: 22px; letter-spacing: 5px; font-weight: 600;
+    color: var(--accent); animation: preloaderPulse 1.4s infinite;
+    text-align: center; padding: 0 16px;
+  }
+  .preloader-bar {
+    width: 190px; height: 2px; background: rgba(224, 179, 84, 0.15); overflow: hidden; position: relative;
+  }
+  .preloader-bar::after {
+    content: ''; position: absolute; left: -50%; top: 0; width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+    animation: loadSlide 1.1s ease-in-out infinite;
+  }
+  @keyframes preloaderPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+  @keyframes loadSlide { to { left: 100%; } }
+
+  /* Scroll Progress */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    z-index: 100; transition: width .08s linear;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 30px; padding: 12px 34px;
+    background: rgba(10, 16, 31, 0.78);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border); border-radius: 50px; z-index: 50;
+    transition: background .3s, border-color .3s, box-shadow .3s;
+  }
+  nav.scrolled {
+    background: rgba(5, 8, 17, 0.94);
+    border-color: var(--border-strong);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+  }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: 12.5px; font-weight: 500;
+    letter-spacing: 1.5px; transition: .25s; position: relative; white-space: nowrap;
+  }
+  nav a::after {
+    content: ''; position: absolute; left: 0; bottom: -5px; width: 0; height: 2px;
+    background: var(--accent); transition: .25s;
+  }
+  nav a:hover, nav a.active { color: var(--accent); }
+  nav a.active::after, nav a:hover::after { width: 100%; }
+
+  /* Hero */
+  .hero {
+    position: relative; height: 100vh; min-height: 680px;
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .photo-stage { position: absolute; inset: 0; perspective: 1200px; }
+  .photo {
+    position: absolute; inset: -6%;
+    background: var(--bg) url('hero.jpg') center / cover no-repeat;
+    transition: transform .25s ease-out; will-change: transform, filter;
+    animation: breathe 12s ease-in-out infinite, bgDimSync 42s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%, 100% { scale: 1.02; } 50% { scale: 1.07; } }
+  @keyframes bgDimSync {
+    0%, 8%   { filter: brightness(0.75) saturate(0.7) contrast(1.08); }
+    24%, 72% { filter: brightness(0.28) saturate(0.5) contrast(1.14); }
+    92%, 100%{ filter: brightness(0.75) saturate(0.7) contrast(1.08); }
+  }
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at center, transparent 25%, rgba(5, 8, 17, 0.88) 100%),
+                linear-gradient(180deg, rgba(5, 8, 17, 0.65), transparent 28%, transparent 62%, var(--bg));
+  }
+  .gold-glow-base {
+    position: absolute; bottom: -40px; left: 0; right: 0; height: 220px;
+    background: radial-gradient(ellipse at bottom center, rgba(224, 179, 84, 0.16) 0%, rgba(45, 85, 160, 0.08) 45%, transparent 75%);
+    pointer-events: none; z-index: 2;
+  }
+  .cursor-light {
+    position: absolute; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 179, 84, 0.14), transparent 65%);
+    pointer-events: none; transform: translate(-50%, -50%); mix-blend-mode: screen;
+    left: 50%; top: 50%; transition: left .1s linear, top .1s linear;
+  }
+
+  .particles { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+  .particle {
+    position: absolute; bottom: -16px; border-radius: 50%;
+    background: radial-gradient(circle, #fff8dc 0%, var(--accent-2) 45%, var(--accent) 85%, transparent 100%);
+    box-shadow: 0 0 8px rgba(224, 179, 84, 0.7);
+    opacity: 0; will-change: transform, opacity;
+    animation: emberRise linear infinite;
+  }
+  @keyframes emberRise {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    12% { opacity: 0.8; }
+    50% { transform: translateY(-50vh) translateX(var(--drift-1, 20px)) scale(0.85); opacity: 0.7; }
+    100% { transform: translateY(-112vh) translateX(var(--drift-2, -25px)) scale(0.2); opacity: 0; }
+  }
+
+  .scroll-story-wrap {
+    position: absolute; inset: 0; z-index: 3;
+    display: flex; justify-content: center; align-items: center;
+    pointer-events: none; overflow: hidden; padding: 0 24px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
+  }
+  .scroll-story {
+    max-width: 700px; text-align: center;
+    font-size: clamp(16px, 2.1vw, 21px); line-height: 2.15; letter-spacing: 0.6px;
+    color: var(--text); text-shadow: 0 4px 24px rgba(0, 0, 0, 0.95);
+    animation: scrollCredits 42s linear infinite;
+  }
+  .scroll-story p { margin-bottom: 28px; font-weight: 300; }
+  @keyframes scrollCredits { 0% { transform: translateY(115vh); } 100% { transform: translateY(-115vh); } }
+
+  .me-wrap {
+    position: absolute; z-index: 4; left: 5.5%; top: 15%;
+    width: clamp(150px, 16vw, 200px); aspect-ratio: 4 / 5;
+    transition: transform .25s ease-out; will-change: transform;
+  }
+  .me-card {
+    position: relative; width: 100%; height: 100%; padding: 8px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72); animation: floatCard 7s ease-in-out infinite;
+  }
+  .me-card::before, .me-card::after {
+    content: ''; position: absolute; width: 22px; height: 22px;
+    border: 2px solid var(--accent); pointer-events: none;
+  }
+  .me-card::before { top: -4px; left: -4px; border-right: none; border-bottom: none; border-top-left-radius: 10px; }
+  .me-card::after { bottom: -4px; right: -4px; border-left: none; border-top: none; border-bottom-right-radius: 10px; }
+  .me-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+  @keyframes floatCard { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+
+  .hero-text { position: absolute; bottom: 9%; right: 6%; z-index: 5; text-align: right; }
+  .hero-text h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(36px, 6vw, 76px); letter-spacing: 12px; font-weight: 600;
+    background: linear-gradient(135deg, #ffffff 15%, var(--accent-2) 55%, var(--accent) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.85)); animation: slideUp 1.3s ease both;
+  }
+  .hero-subtitle { margin-top: 6px; font-size: clamp(13px, 1.5vw, 17px); color: var(--accent-2); letter-spacing: 2px; font-weight: 500; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 30px; border-radius: 10px; border: 1px solid var(--border);
+    text-decoration: none; letter-spacing: 1px; font-size: 13px; font-weight: 600;
+    transition: .3s ease; cursor: pointer; font-family: inherit;
+  }
+  .btn-primary {
+    border-color: var(--accent); color: #050811;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    box-shadow: 0 10px 28px rgba(224, 179, 84, 0.24);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(224, 179, 84, 0.38); }
+  .btn-primary:disabled { opacity: 0.65; cursor: wait; transform: none; }
+  .btn-ghost { color: var(--text); background: var(--bg-2); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  @keyframes slideUp { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Sections */
+  section.content { padding: 108px 6%; position: relative; max-width: 1320px; margin: 0 auto; }
+  .section-head { text-align: center; margin-bottom: 52px; }
+  .section-head .eyebrow {
+    font-size: 11px; letter-spacing: 3.5px; color: var(--accent);
+    text-transform: uppercase; margin-bottom: 10px; display: block;
+  }
+  .section-head h2 { font-size: clamp(26px, 3.8vw, 42px); font-weight: 600; letter-spacing: 2px; }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .tile {
+    aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; position: relative;
+    border: 1px solid var(--border); cursor: pointer; background: var(--surface);
+    transition: transform .45s ease, box-shadow .45s ease, border-color .45s ease;
+  }
+  .tile .img { position: absolute; inset: -6%; background-size: cover; background-position: center; transition: transform .5s ease-out, filter .45s ease; }
+  .tile::after {
+    content: 'படத்தைப் பார்க்க'; position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(12px);
+    padding: 8px 20px; border-radius: 30px; font-size: 11px; letter-spacing: 1.5px;
+    background: rgba(5, 8, 17, 0.88); border: 1px solid var(--border-strong);
+    color: var(--accent); opacity: 0; transition: .35s ease; white-space: nowrap;
+  }
+  .tile:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65); }
+  .tile:hover .img { filter: brightness(1.08); transform: scale(1.05); }
+  .tile:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(5, 8, 17, 0.95); backdrop-filter: blur(16px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 30px;
+    opacity: 0; visibility: hidden; transition: .35s ease;
+  }
+  .lightbox.open { opacity: 1; visibility: visible; }
+  .lightbox img {
+    max-width: 90vw; max-height: 78vh; border-radius: 12px; object-fit: contain;
+    border: 1px solid var(--border-strong); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+    transform: scale(0.94); transition: transform .35s ease;
+  }
+  .lightbox.open img { transform: scale(1); }
+  .lightbox-caption { font-size: 14px; letter-spacing: 2px; color: var(--accent); }
+  .lightbox-close {
+    position: absolute; top: 26px; right: 32px; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 22px; cursor: pointer;
+  }
+  .lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Community Shell */
+  .community-shell { display: grid; grid-template-columns: 0.9fr 1.2fr; gap: 32px; align-items: stretch; }
+  .community-info {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    padding: 40px 34px; backdrop-filter: blur(18px); display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 30px; width: fit-content;
+    border: 1px solid var(--border-strong); background: rgba(224, 179, 84, 0.1);
+    font-size: 11px; letter-spacing: 2px; color: var(--accent); margin-bottom: 20px;
+  }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); animation: pulseDot 1.8s infinite; }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
+  .community-info h3 { font-size: clamp(22px, 2.4vw, 29px); font-weight: 600; line-height: 1.35; margin-bottom: 12px; }
+  .community-info > div > p { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
+  .perk-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .perk-item {
+    display: flex; gap: 14px; align-items: flex-start; padding: 13px 15px; border-radius: 14px;
+    background: var(--bg-2); border: 1px solid var(--border);
+  }
+  .perk-icon {
+    width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(224, 179, 84, 0.14); border: 1px solid var(--border-strong);
+    color: var(--accent); display: grid; place-items: center; font-size: 12.5px; font-weight: 700;
+  }
+  .perk-item strong { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
+  .perk-item span { font-size: 12px; color: var(--muted); }
+  .community-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .stat-box strong { display: block; font-size: 24px; color: var(--accent); font-family: 'Oswald', sans-serif; }
+  .stat-box span { font-size: 11px; color: var(--muted); }
+
+  /* Form Card + Mode Switcher */
+  .community-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    padding: 36px 40px; backdrop-filter: blur(18px); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  }
+  .mode-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    padding: 6px; border-radius: 14px; background: var(--bg-2);
+    border: 1px solid var(--border); margin-bottom: 26px;
+  }
+  .mode-tab {
+    padding: 11px 14px; border-radius: 10px; border: none; background: transparent;
+    color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: .25s;
+  }
+  .mode-tab.active {
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #050811; box-shadow: 0 6px 20px rgba(224, 179, 84, 0.25);
+  }
+
+  .region-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .region-pill {
+    padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-2);
+    color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; transition: .25s;
+  }
+  .region-pill:hover { border-color: var(--border-strong); color: var(--text); }
+  .region-pill.active { background: rgba(224, 179, 84, 0.16); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+  .form-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 11.5px; color: var(--accent); margin-bottom: 7px; font-weight: 500; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12.5px 15px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg-2); color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+  }
+  .form-group select option { background: var(--bg-2); color: var(--text); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 2px rgba(224, 179, 84, 0.16);
+  }
+  .form-group textarea { min-height: 84px; resize: vertical; }
+
+  /* Phone Input with Auto Country Code Badge */
+  .phone-input-wrap {
+    display: flex; align-items: stretch; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--bg-2);
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .phone-input-wrap:focus-within {
+    border-color: var(--accent); box-shadow: 0 0 0 2px rgba(224, 179, 84, 0.16);
+  }
+  .dial-code-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 13px; min-width: 68px;
+    background: rgba(224, 179, 84, 0.14);
+    border-right: 1px solid var(--border);
+    color: var(--accent-2); font-family: 'Oswald', sans-serif;
+    font-size: 14px; letter-spacing: 0.8px; font-weight: 500; user-select: none;
+    white-space: nowrap;
+  }
+  .phone-input-wrap input {
+    border: none !important; box-shadow: none !important;
+    border-radius: 0 !important; flex: 1; background: transparent;
+  }
+
+  /* Optional Photo Upload */
+  .photo-upload-box {
+    display: flex; align-items: center; gap: 16px; padding: 14px 16px;
+    border-radius: 12px; border: 1px dashed var(--border-strong); background: var(--bg-2);
+  }
+  .photo-preview {
+    width: 64px; height: 64px; border-radius: 10px; flex-shrink: 0;
+    border: 1px solid var(--border); background: rgba(224, 179, 84, 0.08);
+    display: grid; place-items: center; overflow: hidden; color: var(--muted); font-size: 11px;
+  }
+  .photo-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-upload-meta { flex: 1; }
+  .photo-upload-meta strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 3px; }
+  .photo-upload-meta small { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+  .photo-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-mini { padding: 7px 14px; font-size: 11.5px; border-radius: 8px; }
+
+  .consent-row { display: flex; align-items: flex-start; gap: 12px; margin: 4px 0 20px; font-size: 12.5px; color: var(--muted); }
+  .consent-row input { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+  .community-submit { width: 100%; padding: 15px 28px; }
+
+  /* ID Card Pass Styling */
+  .member-pass-card {
+    display: flex; gap: 20px; align-items: center; text-align: left;
+    padding: 22px 24px; border-radius: 16px; margin: 20px auto 24px;
+    border: 1px solid var(--border-strong);
+    background: linear-gradient(135deg, rgba(224, 179, 84, 0.12), rgba(10, 16, 31, 0.95));
+    max-width: 480px;
+  }
+  .pass-avatar {
+    width: 84px; height: 98px; border-radius: 12px; flex-shrink: 0;
+    border: 1px solid var(--border-strong); background: var(--bg-2);
+    display: grid; place-items: center; overflow: hidden; color: var(--accent);
+    font-family: 'Oswald', sans-serif; font-size: 26px; font-weight: 600;
+  }
+  .pass-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pass-details span { display: block; font-size: 11px; letter-spacing: 2px; color: var(--accent-2); }
+  .pass-details strong { display: block; font-size: 20px; margin: 3px 0 5px; color: var(--text); }
+  .pass-details small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.55; white-space: pre-line; }
+
+  .join-success { display: none; text-align: center; padding: 20px 10px; animation: fadeUp .45s ease forwards; }
+  .join-success.show { display: block; }
+  .success-ring {
+    width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 14px;
+    display: grid; place-items: center; font-size: 26px; color: #050811;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  }
+
+  /* Lookup Box */
+  .lookup-panel { display: none; }
+  .lookup-panel.active { display: block; animation: fadeUp .35s ease forwards; }
+  .lookup-search-row { display: flex; gap: 10px; margin-bottom: 18px; }
+  .lookup-search-row input {
+    flex: 1; padding: 13px 16px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg-2); color: var(--text); font-family: inherit; font-size: 14px; outline: none;
+  }
+  .lookup-search-row input:focus { border-color: var(--accent); }
+  .lookup-hint { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+  .lookup-empty {
+    padding: 20px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--bg-2); text-align: center; color: var(--muted); font-size: 13.5px;
+  }
+  .saved-list { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .saved-list-title { font-size: 12px; color: var(--accent); margin-bottom: 10px; font-weight: 600; }
+  .saved-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .saved-chip {
+    padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg-2); color: var(--text); font-size: 12px; cursor: pointer;
+  }
+  .saved-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+  .toast {
+    position: fixed; bottom: 28px; right: 28px; z-index: 300;
+    padding: 14px 22px; border-radius: 10px; background: var(--bg-2); border: 1px solid var(--accent);
+    color: var(--text); font-size: 13px; transform: translateY(80px); opacity: 0; transition: .35s ease;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: .85s cubic-bezier(.2,.7,.2,1); }
+  .reveal.show { opacity: 1; transform: translateY(0); }
+
+  footer {
+    text-align: center; padding: 48px 20px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 12px; letter-spacing: 2px; background: var(--bg-2);
+  }
+
+  @media (max-width: 1024px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .community-shell { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { gap: 14px; padding: 11px 18px; top: 14px; }
+    nav a { font-size: 10.5px; letter-spacing: 1px; }
+    .me-wrap { left: 50%; top: 13%; transform: translateX(-50%); width: 132px; }
+    .hero-text { bottom: 9%; right: 6%; }
+    .hero-text h1 { letter-spacing: 8px; }
+    section.content { padding: 80px 5%; }
+    .gallery { grid-template-columns: 1fr; }
+    .community-info, .community-card { padding: 26px 18px; }
+    .region-pills, .form-row, .mode-tabs { grid-template-columns: 1fr; gap: 8px; }
+    .lookup-search-row, .member-pass-card { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-text">தமிழர்கள் ஒன்று சேருவோம்</div>
+  <div class="preloader-bar"></div>
+</div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav id="navbar">
+  <a href="#home" class="active">முகப்பு</a>
+  <a href="#gallery">காட்சியகம்</a>
+  <a href="#community">இணையுங்கள்</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="photo-stage">
+    <div class="photo" id="photo"></div>
+    <div class="vignette"></div>
+    <div class="gold-glow-base"></div>
+    <div class="cursor-light" id="light"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <div class="scroll-story-wrap">
+    <div class="scroll-story">
+      <p>
+        தமிழ்நாடு மட்டுமல்லாது உலகின் எந்த மூலையில் வாழ்ந்தாலும், நம் மொழி, பண்பாடு மற்றும் அடையாளத்தால்
+        நாம் அனைவரும் ஒரே குடும்பம். தமிழர்கள் ஒன்று சேருவோம் — இந்தப் பயணம் ஒருங்கிணைப்பின் முதல் படி.
+      </p>
+      <p>
+        கல்வி, தொழில், கலை, சமூகம் என அனைத்துத் துறைகளிலும் உலகத் தமிழர்களை இணைத்து,
+        அடுத்த தலைமுறைக்கு வலுவான அடித்தளத்தை உருவாக்குவதே எங்கள் நோக்கம்.
+      </p>
+    </div>
+  </div>
+
+  <div class="me-wrap" id="meWrap">
+    <div class="me-card"><img src="me.jpg" alt="KAMAL"></div>
+  </div>
+
+  <div class="hero-text" id="heroText">
+    <h1>KAMAL</h1>
+    <div class="hero-subtitle">தமிழர்கள் ஒன்று சேருவோம்</div>
+  </div>
+</section>
+
+<section class="content" id="gallery">
+  <div class="section-head reveal">
+    <span class="eyebrow">நம் அடையாளம்</span>
+    <h2>காட்சியகம்</h2>
+  </div>
+  <div class="gallery reveal">
+    <div class="tile" data-src="img1.jpg" data-title="தமிழ் மரபு I"><div class="img" style="background-image:url('img1.jpg')"></div></div>
+    <div class="tile" data-src="img2.jpg" data-title="தமிழ் மரபு II"><div class="img" style="background-image:url('img2.jpg')"></div></div>
+    <div class="tile" data-src="img3.jpg" data-title="தமிழ் மரபு III"><div class="img" style="background-image:url('img3.jpg')"></div></div>
+    <div class="tile" data-src="hero.jpg" data-title="தாயக ஒளி"><div class="img" style="background-image:url('hero.jpg')"></div></div>
+    <div class="tile" data-src="me.jpg" data-title="ஒருங்கிணைப்பு"><div class="img" style="background-image:url('me.jpg')"></div></div>
+    <div class="tile" data-src="img1.jpg" data-title="உலகத் தமிழர்"><div class="img" style="background-image:url('img1.jpg')"></div></div>
+  </div>
+</section>
+
+<section class="content" id="community">
+  <div class="section-head reveal">
+    <span class="eyebrow">உலகத் தமிழர் பதிவு</span>
+    <h2>தமிழர்கள் ஒன்று சேருவோம்</h2>
+  </div>
+
+  <div class="community-shell reveal">
+    <div class="community-info">
+      <div>
+        <div class="live-badge"><span class="live-dot"></span> Google Sheet Live பதிவு</div>
+        <h3>எல்லைகள் கடந்த தமிழ் ஒற்றுமை</h3>
+        <p>உலகம் முழுவதும் பரவியுள்ள தமிழர்களை ஒரே வலையமைப்பில் இணைத்து, உதவி, வாய்ப்பு மற்றும் வளர்ச்சியைப் பகிர்ந்து கொள்வோம்.</p>
+
+        <div class="perk-list">
+          <div class="perk-item">
+            <div class="perk-icon">01</div>
+            <div>
+              <strong>55+ நாடுகள் &amp; 38 மாவட்டங்கள்</strong>
+              <span>நாட்டைத் தேர்ந்தெடுத்தவுடன் மாநிலம் மற்றும் Country Code தானாக வரும்.</span>
+            </div>
+          </div>
+          <div class="perk-item">
+            <div class="perk-icon">02</div>
+            <div>
+              <strong>விருப்பப் புகைப்படம் (Optional)</strong>
+              <span>உங்கள் அடையாள அட்டையில் விரும்பினால் புகைப்படம் சேர்க்கலாம்.</span>
+            </div>
+          </div>
+          <div class="perk-item">
+            <div class="perk-icon">03</div>
+            <div>
+              <strong>எப்போதும் அடையாள அட்டை</strong>
+              <span>பதிவு செய்த Unity ID அல்லது எண்ணைக் கொண்டு மீண்டும் பார்க்கலாம்.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="community-stats">
+        <div class="stat-box"><strong>10M+</strong><span>இணைந்த தமிழர்கள்</span></div>
+        <div class="stat-box"><strong>38</strong><span>மாவட்டங்கள்</span></div>
+        <div class="stat-box"><strong>120+</strong><span>நாடுகள்</span></div>
+      </div>
+    </div>
+
+    <div class="community-card">
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" data-mode="register">புதிய பதிவு</button>
+        <button type="button" class="mode-tab" data-mode="lookup">அடையாள அட்டை தேடு</button>
+      </div>
+
+      <!-- Panel 1: Register -->
+      <div id="registerPanel">
+        <form id="communityForm">
+          <div class="form-group">
+            <label>நீங்கள் வசிக்கும் பிரிவு</label>
+            <div class="region-pills" id="regionPills">
+              <button type="button" class="region-pill active" data-region="தமிழ்நாடு">தமிழ்நாடு</button>
+              <button type="button" class="region-pill" data-region="பிற மாநிலம்">பிற மாநிலங்கள்</button>
+              <button type="button" class="region-pill" data-region="உலகத் தமிழர்">உலகத் தமிழர்கள்</button>
+            </div>
+            <input type="hidden" id="region" value="தமிழ்நாடு">
+          </div>
+
+          <div class="form-group">
+            <label>புகைப்படம் (விரும்பினால் மட்டும்)</label>
+            <div class="photo-upload-box">
+              <div class="photo-preview" id="photoPreview">Photo</div>
+              <div class="photo-upload-meta">
+                <strong>அடையாள அட்டைப் படம்</strong>
+                <small>JPG / PNG (கட்டாயமில்லை — சேர்க்காமல் விடலாம்)</small>
+                <div class="photo-actions">
+                  <label class="btn btn-ghost btn-mini" for="photoInput">படம் தேர்வு செய்</label>
+                  <button type="button" class="btn btn-ghost btn-mini" id="clearPhotoBtn" style="display:none;">நீக்கு</button>
+                </div>
+                <input type="file" id="photoInput" accept="image/*" hidden>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Row moved above Phone so selecting country updates dial code first -->
+          <div class="form-row">
+            <div class="form-group">
+              <label id="primaryLabel" for="primaryLocation">மாவட்டம் (District)</label>
+              <select id="primaryLocation" required></select>
+            </div>
+            <div class="form-group">
+              <label id="subLabel" for="subLocation">நகரம் / பகுதி</label>
+              <div id="subLocationContainer"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">முழுப் பெயர் (Full Name)</label>
+              <input type="text" id="fullName" placeholder="உதா: கமலக்கண்ணன்" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">கைபேசி / WhatsApp எண்</label>
+              <div class="phone-input-wrap">
+                <span class="dial-code-badge" id="dialCodeBadge">+91</span>
+                <input type="tel" id="phone" placeholder="98765 43210" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">மின்னஞ்சல் (Email)</label>
+            <input type="email" id="email" placeholder="name@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="role">பங்களிப்பு / துறை</label>
+            <select id="role" required>
+              <option value="" disabled selected>உங்கள் துறையைத் தேர்ந்தெடுக்கவும்</option>
+              <option value="தொழில்நுட்பம் & மென்பொருள்">தொழில்நுட்பம் &amp; மென்பொருள்</option>
+              <option value="வணிகம் & தொழில்முனைவோர்">வணிகம் &amp; தொழில்முனைவோர்</option>
+              <option value="கல்வி & ஆராய்ச்சி">கல்வி &amp; ஆராய்ச்சி</option>
+              <option value="கலை, இலக்கியம் & ஊடகம்">கலை, இலக்கியம் &amp; ஊடகம்</option>
+              <option value="சமூக சேவை & தன்னார்வலர்">சமூக சேவை &amp; தன்னார்வலர்</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="note">குறிப்பு / கருத்து (விருப்பம்)</label>
+            <textarea id="note" placeholder="நம் சமூகத்திற்கு நீங்கள் பங்களிக்க விரும்பும் விஷயம்..."></textarea>
+          </div>
+
+          <label class="consent-row">
+            <input type="checkbox" id="consent" required>
+            <span>எனது பெயர் மற்றும் தொடர்பு விவரங்களை தமிழர்கள் ஒன்று சேருவோம் பதிவில் இணைக்க ஒப்புக்கொள்கிறேன்.</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary community-submit" id="submitBtn">இப்போதே பதிவு செய்யவும்</button>
+        </form>
+
+        <div class="join-success" id="joinSuccess">
+          <div class="success-ring">&#10003;</div>
+          <h3>நல்வரவு! பதிவு நிறைந்தது</h3>
+          <p>உங்கள் அடையாள அட்டை உருவாக்கப்பட்டு சேமிக்கப்பட்டுள்ளது.</p>
+          <div id="createdPassMount"></div>
+          <button type="button" class="btn btn-ghost" id="joinAgainBtn">மற்றொருவரைப் பதிவு செய்ய</button>
+        </div>
+      </div>
+
+      <!-- Panel 2: Lookup Existing ID Card -->
+      <div class="lookup-panel" id="lookupPanel">
+        <div class="form-group">
+          <label for="lookupQuery">Unity ID அல்லது கைபேசி எண்ணை உள்ளிடவும்</label>
+          <div class="lookup-search-row">
+            <input type="text" id="lookupQuery" placeholder="உதா: TML-482910 அல்லது 9876543210">
+            <button type="button" class="btn btn-primary" id="lookupBtn">தேடு</button>
+          </div>
+          <div class="lookup-hint">இந்த உலாவியில் (Browser) பதிவு செய்த உறுப்பினர்களின் அடையாள அட்டைகளை உடனே பார்க்கலாம்.</div>
+        </div>
+
+        <div id="lookupResult">
+          <div class="lookup-empty">உங்கள் Unity ID அல்லது கைபேசி எண்ணைக் கொடுத்து தேடவும்.</div>
+        </div>
+
+        <div class="saved-list" id="savedListWrap" style="display:none;">
+          <div class="saved-list-title">சமீபத்திய பதிவுகள் (Click to view ID Card)</div>
+          <div class="saved-chips" id="savedChips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 KAMAL — தமிழர்கள் ஒன்று சேருவோம்</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="மூடு">&times;</button>
+  <img id="lightboxImg" src="" alt="Preview">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<div class="toast" id="toast">உங்கள் பதிவு வெற்றிகரமாகச் சேர்க்கப்பட்டது!</div>
+
+<script>
+  const GOOGLE_SHEET_URL = 'YOUR_GOOGLE_SCRIPT_WEB_APP_URL';
+  const STORAGE_KEY = 'kamal_tamil_unity_cards_v2';
+
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('preloader').classList.add('hide'), 400);
+  });
+
+  const photo = document.getElementById('photo');
+  const light = document.getElementById('light');
+  const heroText = document.getElementById('heroText');
+  const meWrap = document.getElementById('meWrap');
+  const tiles = document.querySelectorAll('.tile .img');
+  const navbar = document.getElementById('navbar');
+  const progress = document.getElementById('scrollProgress');
+  const navLinks = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('section[id]');
+
+  window.addEventListener('mousemove', (e) => {
+    if (window.innerWidth <= 768) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 2;
+    const y = (e.clientY / window.innerHeight - 0.5) * 2;
+    photo.style.transform = `translate(${-x * 26}px, ${-y * 18}px) rotateY(${x * 3}deg) rotateX(${-y * 3}deg)`;
+    light.style.left = `${e.clientX}px`;
+    light.style.top = `${e.clientY}px`;
+    heroText.style.transform = `translate(${x * 10}px, ${y * 7}px)`;
+    meWrap.style.transform = `translate(${x * 18}px, ${y * 12}px)`;
+    tiles.forEach(t => { t.style.transform = `translate(${-x * 10}px, ${-y * 10}px)`; });
+  });
+
+  const box = document.getElementById('particles');
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = 2 + Math.random() * 4.5;
+    p.style.width = `${size}px`;
+    p.style.height = `${size * (1 + Math.random() * 0.6)}px`;
+    p.style.left = `${Math.random() * 100}%`;
+    p.style.setProperty('--drift-1', `${(Math.random() - 0.5) * 90}px`);
+    p.style.setProperty('--drift-2', `${(Math.random() - 0.5) * 120}px`);
+    p.style.animationDuration = `${4.5 + Math.random() * 7}s`;
+    p.style.animationDelay = `${-Math.random() * 11}s`;
+    box.appendChild(p);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('show'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY;
+    const h = window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight - h;
+    progress.style.width = `${Math.min(100, (s / docHeight) * 100)}%`;
+    navbar.classList.toggle('scrolled', s > 60);
+    if (s < h * 1.2) {
+      photo.style.opacity = Math.max(0, 1 - s / (h * 0.9));
+      heroText.style.opacity = Math.max(0, 1 - s / (h * 0.55));
+    }
+    let current = 'home';
+    sections.forEach(sec => { if (s >= sec.offsetTop - 220) current = sec.getAttribute('id'); });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${current}`));
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const closeBtn = document.getElementById('lightboxClose');
+  document.querySelectorAll('.tile').forEach(item => {
+    item.addEventListener('click', () => {
+      lightboxImg.src = item.dataset.src;
+      lightboxCaption.textContent = item.dataset.title || '';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    });
+  });
+  function closeLightbox() { lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); }
+  closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+  // === Comprehensive Location Data (55+ Countries + Auto Dial Codes + States) ===
+  const TN_DISTRICTS = [
+    'Ariyalur', 'Chengalpattu', 'Chennai', 'Coimbatore', 'Cuddalore', 'Dharmapuri',
+    'Dindigul', 'Erode', 'Kallakurichi', 'Kanchipuram', 'Kanyakumari', 'Karur',
+    'Krishnagiri', 'Madurai', 'Mayiladuthurai', 'Nagapattinam', 'Namakkal', 'Nilgiris',
+    'Perambalur', 'Pudukkottai', 'Ramanathapuram', 'Ranipet', 'Salem', 'Sivaganga',
+    'Tenkasi', 'Thanjavur', 'Theni', 'Thoothukudi', 'Tiruchirappalli', 'Tirunelveli',
+    'Tirupathur', 'Tiruppur', 'Tiruvallur', 'Tiruvannamalai', 'Tiruvarur', 'Vellore',
+    'Viluppuram', 'Virudhunagar'
+  ];
+
+  const INDIA_STATES = [
+    'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Delhi',
+    'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala',
+    'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland',
+    'Odisha', 'Puducherry', 'Punjab', 'Rajasthan', 'Sikkim', 'Telangana', 'Tripura',
+    'Uttar Pradesh', 'Uttarakhand', 'West Bengal'
+  ];
+
+  const WORLD_COUNTRIES = {
+    'Singapore': { code: '+65', sample: '9123 4567', states: ['Central Region', 'East Region', 'North Region', 'North-East Region', 'West Region'] },
+    'Malaysia': { code: '+60', sample: '12 345 6789', states: ['Johor', 'Kedah', 'Kelantan', 'Kuala Lumpur', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Penang', 'Perak', 'Perlis', 'Sabah', 'Sarawak', 'Selangor', 'Terengganu'] },
+    'Sri Lanka': { code: '+94', sample: '71 234 5678', states: ['Northern Province', 'Eastern Province', 'Western Province', 'Central Province', 'Southern Province', 'North Western', 'Sabaragamuwa', 'Uva', 'North Central'] },
+    'United States': { code: '+1', sample: '415 555 2671', states: ['California', 'Texas', 'New Jersey', 'New York', 'Illinois', 'Georgia', 'Washington', 'Virginia', 'Massachusetts', 'Florida', 'North Carolina', 'Pennsylvania', 'Ohio', 'Michigan'] },
+    'Canada': { code: '+1', sample: '416 555 0198', states: ['Ontario', 'British Columbia', 'Alberta', 'Quebec', 'Manitoba', 'Saskatchewan', 'Nova Scotia', 'New Brunswick'] },
+    'United Kingdom': { code: '+44', sample: '7700 900123', states: ['Greater London', 'England', 'Scotland', 'Wales', 'Northern Ireland'] },
+    'Australia': { code: '+61', sample: '412 345 678', states: ['New South Wales', 'Victoria', 'Queensland', 'Western Australia', 'South Australia', 'Tasmania', 'ACT', 'Northern Territory'] },
+    'New Zealand': { code: '+64', sample: '21 123 4567', states: ['Auckland', 'Wellington', 'Canterbury', 'Waikato', 'Otago', 'Bay of Plenty'] },
+    'United Arab Emirates': { code: '+971', sample: '50 123 4567', states: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain'] },
+    'Saudi Arabia': { code: '+966', sample: '50 123 4567', states: ['Riyadh', 'Makkah / Jeddah', 'Eastern Province', 'Madinah', 'Asir', 'Qassim'] },
+    'Qatar': { code: '+974', sample: '5012 3456', states: ['Doha', 'Al Rayyan', 'Al Wakrah', 'Al Khor', 'Umm Salal'] },
+    'Kuwait': { code: '+965', sample: '5012 3456', states: ['Al Asimah', 'Hawalli', 'Farwaniya', 'Ahmadi', 'Jahra', 'Mubarak Al-Kabeer'] },
+    'Oman': { code: '+968', sample: '9123 4567', states: ['Muscat', 'Dhofar', 'Al Batinah North', 'Al Batinah South', 'Ad Dakhiliyah'] },
+    'Bahrain': { code: '+973', sample: '3612 3456', states: ['Capital (Manama)', 'Muharraq', 'Northern', 'Southern'] },
+    'Germany': { code: '+49', sample: '151 23456789', states: ['Bavaria', 'Berlin', 'Hesse', 'North Rhine-Westphalia', 'Baden-Württemberg', 'Hamburg', 'Lower Saxony', 'Saxony'] },
+    'France': { code: '+33', sample: '6 12 34 56 78', states: ['Île-de-France', 'Auvergne-Rhône-Alpes', 'Provence-Alpes-Côte d’Azur', 'Occitanie', 'Grand Est', 'Nouvelle-Aquitaine'] },
+    'Switzerland': { code: '+41', sample: '79 123 45 67', states: ['Zurich', 'Geneva', 'Bern', 'Basel-Stadt', 'Vaud', 'Aargau'] },
+    'Netherlands': { code: '+31', sample: '6 12345678', states: ['North Holland', 'South Holland', 'Utrecht', 'North Brabant', 'Gelderland'] },
+    'Ireland': { code: '+353', sample: '85 123 4567', states: ['Leinster (Dublin)', 'Munster (Cork)', 'Connacht', 'Ulster'] },
+    'Italy': { code: '+39', sample: '312 345 6789', states: ['Lombardy', 'Lazio', 'Veneto', 'Piedmont', 'Tuscany', 'Emilia-Romagna'] },
+    'Spain': { code: '+34', sample: '612 34 56 78', states: ['Madrid', 'Catalonia', 'Andalusia', 'Valencia', 'Basque Country'] },
+    'Portugal': { code: '+351', sample: '912 345 678', states: ['Lisbon', 'Porto', 'Braga', 'Algarve'] },
+    'Belgium': { code: '+32', sample: '470 12 34 56', states: ['Brussels', 'Flanders', 'Wallonia'] },
+    'Austria': { code: '+43', sample: '664 123456', states: ['Vienna', 'Upper Austria', 'Lower Austria', 'Styria', 'Tyrol'] },
+    'Sweden': { code: '+46', sample: '70 123 45 67', states: ['Stockholm', 'Västra Götaland', 'Skåne', 'Uppsala'] },
+    'Norway': { code: '+47', sample: '412 34 567', states: ['Oslo', 'Vestland', 'Rogaland', 'Trøndelag'] },
+    'Denmark': { code: '+45', sample: '20 12 34 56', states: ['Capital Region', 'Central Jutland', 'Southern Denmark', 'Zealand'] },
+    'Finland': { code: '+358', sample: '40 1234567', states: ['Uusimaa (Helsinki)', 'Pirkanmaa', 'Southwest Finland'] },
+    'Poland': { code: '+48', sample: '512 345 678', states: ['Masovian (Warsaw)', 'Lesser Poland', 'Greater Poland', 'Silesian'] },
+    'Czech Republic': { code: '+420', sample: '601 123 456', states: ['Prague', 'South Moravian', 'Central Bohemian'] },
+    'Russia': { code: '+7', sample: '912 345 67 89', states: ['Moscow', 'Saint Petersburg', 'Novosibirsk', 'Tatarstan'] },
+    'Japan': { code: '+81', sample: '90 1234 5678', states: ['Tokyo', 'Osaka', 'Kanagawa', 'Aichi', 'Fukuoka', 'Hokkaido', 'Kyoto'] },
+    'South Korea': { code: '+82', sample: '10 1234 5678', states: ['Seoul', 'Busan', 'Gyeonggi', 'Incheon', 'Daegu'] },
+    'China': { code: '+86', sample: '138 0013 8000', states: ['Beijing', 'Shanghai', 'Guangdong', 'Zhejiang', 'Jiangsu'] },
+    'Hong Kong': { code: '+852', sample: '9123 4567', states: ['Hong Kong Island', 'Kowloon', 'New Territories'] },
+    'Taiwan': { code: '+886', sample: '912 345 678', states: ['Taipei', 'New Taipei', 'Taichung', 'Kaohsiung', 'Hsinchu'] },
+    'Thailand': { code: '+66', sample: '81 234 5678', states: ['Bangkok', 'Phuket', 'Chiang Mai', 'Chonburi'] },
+    'Indonesia': { code: '+62', sample: '812 3456 7890', states: ['Jakarta', 'Bali', 'West Java', 'North Sumatra', 'East Java'] },
+    'Vietnam': { code: '+84', sample: '91 234 56 78', states: ['Ho Chi Minh City', 'Hanoi', 'Da Nang', 'Binh Duong'] },
+    'Philippines': { code: '+63', sample: '917 123 4567', states: ['Metro Manila', 'Cebu', 'Davao', 'Calabarzon'] },
+    'Myanmar': { code: '+95', sample: '9 123 456 789', states: ['Yangon', 'Mandalay', 'Naypyidaw', 'Bago'] },
+    'Brunei': { code: '+673', sample: '712 3456', states: ['Brunei-Muara', 'Belait', 'Tutong'] },
+    'Maldives': { code: '+960', sample: '777 1234', states: ['Malé', 'Addu', 'Hulhumalé'] },
+    'Nepal': { code: '+977', sample: '984 1234567', states: ['Bagmati (Kathmandu)', 'Gandaki', 'Lumbini'] },
+    'Bangladesh': { code: '+880', sample: '1712 345678', states: ['Dhaka', 'Chattogram', 'Sylhet'] },
+    'South Africa': { code: '+27', sample: '82 123 4567', states: ['Gauteng', 'Western Cape', 'KwaZulu-Natal', 'Eastern Cape'] },
+    'Mauritius': { code: '+230', sample: '5123 4567', states: ['Port Louis', 'Plaines Wilhems', 'Pamplemousses', 'Grand Port'] },
+    'Kenya': { code: '+254', sample: '712 345678', states: ['Nairobi', 'Mombasa', 'Kisumu'] },
+    'Nigeria': { code: '+234', sample: '802 123 4567', states: ['Lagos', 'Abuja (FCT)', 'Rivers'] },
+    'Egypt': { code: '+20', sample: '10 1234 5678', states: ['Cairo', 'Alexandria', 'Giza'] },
+    'Fiji': { code: '+679', sample: '701 2345', states: ['Central Division', 'Western Division', 'Northern Division'] },
+    'Brazil': { code: '+55', sample: '11 91234 5678', states: ['São Paulo', 'Rio de Janeiro', 'Minas Gerais'] },
+    'Mexico': { code: '+52', sample: '55 1234 5678', states: ['Mexico City', 'Jalisco', 'Nuevo León'] },
+    'Argentina': { code: '+54', sample: '9 11 1234 5678', states: ['Buenos Aires', 'Córdoba', 'Santa Fe'] },
+    'Israel': { code: '+972', sample: '50 123 4567', states: ['Tel Aviv', 'Jerusalem', 'Haifa', 'Central'] }
+  };
+
+  const regionInput = document.getElementById('region');
+  const primaryLabel = document.getElementById('primaryLabel');
+  const primarySelect = document.getElementById('primaryLocation');
+  const subLabel = document.getElementById('subLabel');
+  const subContainer = document.getElementById('subLocationContainer');
+  const dialCodeBadge = document.getElementById('dialCodeBadge');
+  const phoneInput = document.getElementById('phone');
+
+  function setDialCode(code, sample) {
+    dialCodeBadge.textContent = code;
+    phoneInput.placeholder = sample || '98765 43210';
+  }
+
+  function populateSelect(selectEl, items, placeholder) {
+    selectEl.innerHTML = `<option value="" disabled selected>${placeholder}</option>` +
+      items.map(item => `<option value="${item}">${item}</option>`).join('');
+  }
+  function renderSubInput(placeholder) {
+    subContainer.innerHTML = `<input type="text" id="subLocation" placeholder="${placeholder}" required>`;
+  }
+  function renderSubSelect(items, placeholder) {
+    subContainer.innerHTML = `<select id="subLocation" required></select>`;
+    populateSelect(document.getElementById('subLocation'), items, placeholder);
+  }
+  function updateLocationFields(region) {
+    if (region === 'தமிழ்நாடு') {
+      primaryLabel.textContent = 'மாவட்டம் (District)';
+      populateSelect(primarySelect, TN_DISTRICTS, 'மாவட்டத்தைத் தேர்ந்தெடுக்கவும்');
+      subLabel.textContent = 'நகரம் / பகுதி';
+      renderSubInput('உதா: தி.நகர், அண்ணா நகர்');
+      setDialCode('+91', '98765 43210');
+    } else if (region === 'பிற மாநிலம்') {
+      primaryLabel.textContent = 'மாநிலம் (State)';
+      populateSelect(primarySelect, INDIA_STATES, 'மாநிலத்தைத் தேர்ந்தெடுக்கவும்');
+      subLabel.textContent = 'நகரம் / இடம்';
+      renderSubInput('உதா: பெங்களூரு, மும்பை');
+      setDialCode('+91', '98765 43210');
+    } else {
+      primaryLabel.textContent = 'நாடு (Country)';
+      populateSelect(primarySelect, Object.keys(WORLD_COUNTRIES).sort(), 'நாட்டைத் தேர்ந்தெடுக்கவும்');
+      subLabel.textContent = 'மாநிலம் / மாகாணம் (State/Province)';
+      renderSubSelect([], 'முதலில் நாட்டைத் தேர்ந்தெடுக்கவும்');
+      setDialCode('+--', 'நாட்டைத் தேர்வு செய்');
+    }
+  }
+
+  primarySelect.addEventListener('change', () => {
+    if (regionInput.value === 'உலகத் தமிழர்') {
+      const country = WORLD_COUNTRIES[primarySelect.value];
+      if (country) {
+        renderSubSelect(country.states, 'மாநிலம் / மாகாணத்தைத் தேர்ந்தெடுக்கவும்');
+        setDialCode(country.code, country.sample);
+      }
+    }
+  });
+
+  document.querySelectorAll('.region-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.region-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      regionInput.value = pill.dataset.region;
+      updateLocationFields(pill.dataset.region);
+    });
+  });
+  updateLocationFields('தமிழ்நாடு');
+
+  // Optional Photo Compression
+  let uploadedPhotoData = '';
+  const photoInput = document.getElementById('photoInput');
+  const photoPreview = document.getElementById('photoPreview');
+  const clearPhotoBtn = document.getElementById('clearPhotoBtn');
+
+  photoInput.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const max = 360;
+        const ratio = Math.min(1, max / Math.max(img.width, img.height));
+        canvas.width = Math.round(img.width * ratio);
+        canvas.height = Math.round(img.height * ratio);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        uploadedPhotoData = canvas.toDataURL('image/jpeg', 0.8);
+        photoPreview.innerHTML = `<img src="${uploadedPhotoData}" alt="Preview">`;
+        clearPhotoBtn.style.display = 'inline-flex';
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  clearPhotoBtn.addEventListener('click', () => {
+    uploadedPhotoData = '';
+    photoInput.value = '';
+    photoPreview.innerHTML = 'Photo';
+    clearPhotoBtn.style.display = 'none';
+  });
+
+  // Mode Tabs (Register / Lookup)
+  const registerPanel = document.getElementById('registerPanel');
+  const lookupPanel = document.getElementById('lookupPanel');
+  document.querySelectorAll('.mode-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const isLookup = tab.dataset.mode === 'lookup';
+      registerPanel.style.display = isLookup ? 'none' : 'block';
+      lookupPanel.classList.toggle('active', isLookup);
+      if (isLookup) renderSavedChips();
+    });
+  });
+
+  // Storage Helpers
+  function getSavedMembers() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch { return []; }
+  }
+  function saveMember(record) {
+    const list = getSavedMembers().filter(m => m.id !== record.id);
+    list.unshift(record);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 50))); } catch {}
+  }
+
+  function buildPassHTML(m) {
+    const initials = (m.name || 'TN').trim().slice(0, 2).toUpperCase();
+    const avatar = m.photo ? `<img src="${m.photo}" alt="${m.name}">` : initials;
+    return `
+      <div class="member-pass-card">
+        <div class="pass-avatar">${avatar}</div>
+        <div class="pass-details">
+          <span>UNITY ID • ${m.id}</span>
+          <strong>${m.name}</strong>
+          <small>${m.region} — ${m.primaryLocation}, ${m.subLocation}\n${m.phone} • ${m.role}</small>
+        </div>
+      </div>
+    `;
+  }
+
+  // Submit Registration
+  const communityForm = document.getElementById('communityForm');
+  const joinSuccess = document.getElementById('joinSuccess');
+  const submitBtn = document.getElementById('submitBtn');
+  const toast = document.getElementById('toast');
+
+  communityForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const dial = dialCodeBadge.textContent.startsWith('+') && !dialCodeBadge.textContent.includes('-')
+      ? dialCodeBadge.textContent + ' ' : '';
+    const rawPhone = phoneInput.value.trim();
+    const fullPhone = rawPhone.startsWith('+') ? rawPhone : `${dial}${rawPhone}`.trim();
+
+    const record = {
+      id: `TML-${Math.floor(100000 + Math.random() * 900000)}`,
+      region: regionInput.value,
+      name: document.getElementById('fullName').value.trim(),
+      phone: fullPhone,
+      email: document.getElementById('email').value.trim(),
+      primaryLocation: primarySelect.value,
+      subLocation: document.getElementById('subLocation').value.trim(),
+      role: document.getElementById('role').value,
+      note: document.getElementById('note').value.trim(),
+      photo: uploadedPhotoData || ''
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'சேமிக்கப்படுகிறது...';
+
+    try {
+      if (GOOGLE_SHEET_URL && !GOOGLE_SHEET_URL.includes('YOUR_GOOGLE_SCRIPT')) {
+        await fetch(GOOGLE_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...record, photo: undefined, hasPhoto: Boolean(record.photo) })
+        });
+      }
+      saveMember(record);
+      document.getElementById('createdPassMount').innerHTML = buildPassHTML(record);
+      communityForm.style.display = 'none';
+      joinSuccess.classList.add('show');
+      toast.textContent = 'பதிவு முடிந்தது! உங்கள் அடையாள அட்டை தயார்.';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3600);
+    } catch {
+      toast.textContent = 'இணைப்பில் பிழை! மீண்டும் முயற்சிக்கவும்.';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3600);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'இப்போதே பதிவு செய்யவும்';
+    }
+  });
+
+  document.getElementById('joinAgainBtn').addEventListener('click', () => {
+    communityForm.reset();
+    clearPhotoBtn.click();
+    regionInput.value = 'தமிழ்நாடு';
+    document.querySelectorAll('.region-pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+    updateLocationFields('தமிழ்நாடு');
+    joinSuccess.classList.remove('show');
+    communityForm.style.display = 'block';
+  });
+
+  // Lookup Logic
+  const lookupInput = document.getElementById('lookupQuery');
+  const lookupResult = document.getElementById('lookupResult');
+  const savedListWrap = document.getElementById('savedListWrap');
+  const savedChips = document.getElementById('savedChips');
+
+  function runLookup(queryText) {
+    const q = (queryText || '').trim().toLowerCase().replace(/\s+/g, '');
+    const members = getSavedMembers();
+    if (!q) {
+      lookupResult.innerHTML = `<div class="lookup-empty">உங்கள் Unity ID அல்லது கைபேசி எண்ணைக் கொடுத்து தேடவும்.</div>`;
+      return;
+    }
+    const found = members.find(m =>
+      m.id.toLowerCase().includes(q) ||
+      m.phone.toLowerCase().replace(/\s+/g, '').includes(q)
+    );
+    lookupResult.innerHTML = found
+      ? buildPassHTML(found)
+      : `<div class="lookup-empty">இந்த ID அல்லது எண்ணில் அடையாள அட்டை கிடைக்கவில்லை.</div>`;
+  }
+
+  function renderSavedChips() {
+    const members = getSavedMembers();
+    if (!members.length) {
+      savedListWrap.style.display = 'none';
+      return;
+    }
+    savedListWrap.style.display = 'block';
+    savedChips.innerHTML = members.slice(0, 8).map(m =>
+      `<button type="button" class="saved-chip" data-id="${m.id}">${m.id} • ${m.name}</button>`
+    ).join('');
+    savedChips.querySelectorAll('.saved-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        lookupInput.value = chip.dataset.id;
+        runLookup(chip.dataset.id);
+      });
+    });
+  }
+
+  document.getElementById('lookupBtn').addEventListener('click', () => runLookup(lookupInput.value));
+  lookupInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runLookup(lookupInput.value); } });
+</script>
+</body>
+</html>
